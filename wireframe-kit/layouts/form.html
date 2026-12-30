@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: form</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: form
+  Good for: settings, and creating or editing one thing, when every field can be seen on one page.
+  Bad for:  long tasks where early answers change later questions (use a wizard), or changing one value (edit it in place).
+  Replace:  the navigation, tabs, field groups and save action. Drop the tabs if there is only one section.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <div class="row"><span class="avatar" aria-hidden="true">PN</span><span>Priya Nair</span></div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#">Overview</a></li>
+        <li><a href="#">Requests</a></li>
+        <li><a href="#">Equipment</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#" aria-current="page">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main stack">
+    <h1>Settings</h1>
+    <nav class="tabs" aria-label="Settings sections">
+      <a href="#" aria-current="page">Lending rules</a>
+      <a href="#">Opening hours</a>
+      <a href="#">Team</a>
+    </nav>
+
+    <form class="stack narrow" style="gap: 28px" onsubmit="return false">
+      <section class="stack" aria-labelledby="loans-title">
+        <div><h2 id="loans-title">Loans</h2><p class="muted">These apply to new loans only.</p></div>
+        <div class="grid">
+          <div class="field">
+            <label for="loan-days">Longest loan, in days</label>
+            <input id="loan-days" type="number" value="7">
+          </div>
+          <div class="field">
+            <label for="loan-items">Items per member</label>
+            <input id="loan-items" type="number" value="3">
+          </div>
+        </div>
+        <fieldset class="stack" style="gap: 8px">
+          <legend>Who approves requests</legend>
+          <label class="check"><input type="radio" name="approval" checked><span>A team member approves each one</span></label>
+          <label class="check"><input type="radio" name="approval"><span>Approve automatically if the item is free</span></label>
+        </fieldset>
+      </section>
+
+      <hr>
+
+      <section class="stack" aria-labelledby="late-title">
+        <h2 id="late-title">Late returns</h2>
+        <div class="field">
+          <label for="late-fee">Late fee per day</label>
+          <input id="late-fee" type="text" value="$2.00" aria-describedby="late-fee-hint">
+          <span class="hint" id="late-fee-hint">Taken from the deposit. Enter 0 for no fee.</span>
+        </div>
+        <label class="check"><input type="checkbox" checked><span>Email members the day before an item is due</span></label>
+        <div class="field">
+          <label for="reminder">Reminder message</label>
+          <textarea id="reminder" rows="4">Your loan is due back tomorrow. We're open from 9:00 to 17:00.</textarea>
+        </div>
+      </section>
+
+      <div class="row">
+        <button class="btn primary" type="submit">Save changes</button>
+        <button class="btn quiet" type="button">Cancel</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state">
+    <h3>State: some answers need fixing</h3>
+    <div class="stack narrow">
+      <div class="alert strong" role="alert"><strong>Your changes aren't saved yet.</strong> Fix the late fee, then save again.</div>
+      <div class="field">
+        <label for="late-fee-invalid">Late fee per day</label>
+        <input id="late-fee-invalid" type="text" value="two dollars" aria-invalid="true" aria-describedby="late-fee-error">
+        <span class="error" id="late-fee-error">Enter an amount in numbers, such as 2.00.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h3>State: saving</h3>
+    <div class="row"><button class="btn primary" type="button" disabled>Saving...</button></div>
+  </div>
+
+  <div class="state">
+    <h3>State: saved</h3>
+    <div class="alert narrow" role="status">Lending rules saved.</div>
+  </div>
+
+  <div class="state">
+    <h3>State: couldn't save</h3>
+    <div class="alert strong narrow" role="alert"><strong>Couldn't save your changes.</strong> They're still on this page. Check your connection, then save again.</div>
+  </div>
+
+  <div class="state">
+    <h3>State: leaving with unsaved changes</h3>
+    <div class="overlay">
+      <div class="modal stack" role="dialog" aria-labelledby="leave-title">
+        <h3 id="leave-title">Leave without saving?</h3>
+        <p>Your changes to the lending rules will be lost.</p>
+        <div class="row"><button class="btn primary" type="button">Keep editing</button><button class="btn" type="button">Discard changes</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

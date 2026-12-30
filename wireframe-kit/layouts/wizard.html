@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: wizard</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: wizard
+  Good for: infrequent tasks with several parts, where early answers change the later questions.
+  Bad for:  short tasks, tasks repeated many times a day, or settings (use a form for all three).
+  Replace:  the steps, fields and summary. Aim for 3 to 5 steps, and name each one after what the person does.
+-->
+<body>
+<header class="topbar">
+  <strong>New loan</strong>
+  <a href="#">Save and close</a>
+</header>
+
+<main class="main stack" style="gap: 24px; max-width: 960px; margin: 0 auto">
+  <ol class="steps" aria-label="Progress"><li>Choose items</li><li aria-current="step">Pick dates</li><li>Confirm</li></ol>
+
+  <div class="wide-narrow">
+    <form class="stack" onsubmit="return false">
+      <div><h1>When does Marcus need them?</h1><p class="muted">Both items are free from 12 May.</p></div>
+      <div class="grid">
+        <div class="field">
+          <label for="pickup">Pickup date</label>
+          <input id="pickup" type="text" value="12 May">
+        </div>
+        <div class="field">
+          <label for="return">Return date</label>
+          <input id="return" type="text" value="15 May" aria-describedby="return-hint">
+          <span class="hint" id="return-hint">Up to 7 days after pickup.</span>
+        </div>
+      </div>
+      <fieldset class="stack" style="gap: 8px">
+        <legend>Pickup time</legend>
+        <label class="check"><input type="radio" name="time" checked><span>Morning, 9:00 to 12:00</span></label>
+        <label class="check"><input type="radio" name="time"><span>Afternoon, 13:00 to 17:00</span></label>
+      </fieldset>
+      <hr>
+      <div class="spread">
+        <a class="btn" href="#">Back</a>
+        <a class="btn primary" href="#">Continue to confirm</a>
+      </div>
+    </form>
+
+    <aside class="box filled stack" aria-labelledby="summary-title">
+      <h2 id="summary-title">This loan</h2>
+      <dl class="facts"><dt>Member</dt><dd>Marcus Webb</dd><dt>Items</dt><dd>Hammer drill<br>Sander</dd><dt>Deposit</dt><dd>$35</dd></dl>
+      <a href="#">Change items</a>
+    </aside>
+  </div>
+  <p class="note">No main navigation, so nothing pulls people away mid-task. Going back keeps every answer.</p>
+</main>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state" id="state-problem">
+    <h3>State: a choice doesn't work</h3>
+    <div class="stack narrow">
+      <div class="alert strong" role="alert"><strong>The sander is booked on 14 May.</strong> Return it by 13 May, or <a href="#">choose another item</a>.</div>
+      <div class="field">
+        <label for="return-invalid">Return date</label>
+        <input id="return-invalid" type="text" value="15 May" aria-invalid="true" aria-describedby="return-error">
+        <span class="error" id="return-error">Choose 13 May or earlier.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="state" id="state-review">
+    <h3>State: last step, check before confirming</h3>
+    <div class="box stack narrow">
+      <h2>Check the loan</h2>
+      <dl class="facts"><dt>Member</dt><dd>Marcus Webb</dd><dt>Items</dt><dd>Hammer drill, sander (<a href="#">change items</a>)</dd><dt>Dates</dt><dd>12 to 15 May, morning pickup (<a href="#">change dates</a>)</dd><dt>Deposit</dt><dd>$35, paid at pickup</dd></dl>
+      <div class="spread"><a class="btn" href="#">Back</a><a class="btn primary" href="#">Create loan</a></div>
+    </div>
+  </div>
+
+  <div class="state" id="state-submitting">
+    <h3>State: submitting</h3>
+    <div class="row"><button class="btn primary" type="button" disabled>Creating loan...</button></div>
+  </div>
+
+  <div class="state" id="state-done">
+    <h3>State: done</h3>
+    <div class="box empty"><h3>Loan created</h3><p>Marcus will get an email with the pickup time. The items are held until 12:00 on 12 May.</p><div class="row"><a class="btn primary" href="#">See the loan</a><a class="btn" href="#">Create another</a></div></div>
+  </div>
+</section>
+</body>
+</html>

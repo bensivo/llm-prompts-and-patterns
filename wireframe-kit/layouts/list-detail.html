@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: list-detail</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: list-detail
+  Good for: working through many items one after another, where each needs a closer look (inboxes, queues, requests).
+  Bad for:  comparing items across several columns (use a table), or items that need the full page width.
+  Replace:  the navigation, list fields, detail content and actions. Delete states that don't apply.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <div class="row"><span class="avatar" aria-hidden="true">PN</span><span>Priya Nair</span></div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#">Overview</a></li>
+        <li><a href="#" aria-current="page">Requests</a></li>
+        <li><a href="#">Equipment</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main flush">
+    <div class="spread pad">
+      <h1>Requests</h1>
+      <a class="btn" href="#">New request</a>
+    </div>
+
+    <div class="list-detail">
+      <section aria-label="Request list">
+        <div class="pad stack" style="gap: 8px; border-bottom: 1px solid var(--line-soft)">
+          <input type="search" aria-label="Search requests" placeholder="Search requests">
+          <select aria-label="Filter by status"><option>Waiting for a decision (4)</option><option>Approved</option><option>Declined</option></select>
+        </div>
+        <ul class="list">
+          <li><a href="#" aria-current="true">
+            <span class="spread tight"><strong>Marcus Webb</strong><span class="small muted">10 min ago</span></span>
+            <span>Hammer drill, 3 days</span>
+          </a></li>
+          <li><a href="#">
+            <span class="spread tight"><strong>Elena Rossi</strong><span class="small muted">1 hour ago</span></span>
+            <span>Extension ladder, 1 day</span>
+          </a></li>
+          <li><a href="#">
+            <span class="spread tight"><strong>Tom&aacute;s Okafor</strong><span class="small muted">Yesterday</span></span>
+            <span>Hedge trimmer and 2 more, 1 week</span>
+          </a></li>
+          <li><a href="#">
+            <span class="spread tight"><strong>Grace Lin</strong><span class="small muted">Yesterday</span></span>
+            <span>Pressure washer, 2 days</span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="pad stack" aria-labelledby="detail-title">
+        <div class="spread">
+          <div>
+            <h2 id="detail-title">Hammer drill for Marcus Webb</h2>
+            <p class="muted">12 to 15 May</p>
+          </div>
+          <span class="badge">Waiting</span>
+        </div>
+        <dl class="facts">
+          <dt>Pickup</dt><dd>Monday 12 May, 9:00 to 11:00</dd>
+          <dt>Deposit</dt><dd>$20, not yet paid</dd>
+          <dt>Availability</dt><dd>Free for these dates</dd>
+          <dt>Past loans</dt><dd>7, all returned on time</dd>
+        </dl>
+        <hr>
+        <div>
+          <h3>Message from Marcus</h3>
+          <p>Putting up shelves this week. I can collect it any time on Monday morning.</p>
+        </div>
+        <div class="field">
+          <label for="reply">Reply (optional)</label>
+          <textarea id="reply" rows="3"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="button">Approve request</button>
+          <button class="btn" type="button">Decline</button>
+        </div>
+        <p class="note">After a decision, the next waiting request opens automatically.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state">
+    <h3>State: empty, nothing waiting</h3>
+    <div class="box empty"><h3>No requests waiting</h3><p>New requests from members will appear here.</p><a class="btn" href="#">See past requests</a></div>
+  </div>
+
+  <div class="state">
+    <h3>State: nothing selected</h3>
+    <div class="list-detail">
+      <ul class="list">
+        <li><a href="#"><strong>Marcus Webb</strong><br>Hammer drill, 3 days</a></li>
+        <li><a href="#"><strong>Elena Rossi</strong><br>Extension ladder, 1 day</a></li>
+      </ul>
+      <div class="empty"><p class="muted">Select a request to see its details.</p></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h3>State: loading</h3>
+    <div class="list-detail" role="status" aria-label="Loading requests">
+      <div class="pad stack"><div class="skeleton"></div><div class="skeleton" style="width: 70%"></div><div class="skeleton"></div><div class="skeleton" style="width: 55%"></div></div>
+      <div class="pad stack"><div class="skeleton" style="width: 50%"></div><div class="skeleton tall"></div></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h3>State: error</h3>
+    <div class="alert strong spread" role="alert"><span><strong>Couldn't load requests.</strong> Check your connection, then try again.</span><button class="btn" type="button">Try again</button></div>
+  </div>
+</section>
+</body>
+</html>

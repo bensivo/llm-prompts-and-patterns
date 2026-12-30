@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: cards</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: cards
+  Good for: browsing, and choosing between things that people recognize by picture.
+  Bad for:  comparing numbers or dates (use a table), or lists of hundreds where people know the name they want.
+  Replace:  the navigation, filters and card content. Give every card the same parts in the same order.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <nav class="row" aria-label="Main" style="gap: 16px"><a href="#" aria-current="page">Browse</a><a href="#">My loans</a><a href="#">Help</a></nav>
+  <div class="row"><span class="avatar" aria-hidden="true">MW</span><span>Marcus Webb</span></div>
+</header>
+
+<main class="main stack">
+  <h1>Borrow equipment</h1>
+  <div class="row">
+    <input type="search" aria-label="Search equipment" placeholder="What do you need?" style="flex: 1 1 220px">
+    <label class="check"><input type="checkbox"><span>Available now</span></label>
+  </div>
+  <nav class="tabs" aria-label="Categories">
+    <a href="#" aria-current="page">All</a><a href="#">Power tools</a><a href="#">Garden</a><a href="#">Ladders</a><a href="#">Decorating</a>
+  </nav>
+
+  <section class="grid" aria-label="Equipment" style="--min: 230px">
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Hammer drill</span></div><h2><a href="#">Hammer drill</a></h2><p class="muted">For masonry and concrete</p><div class="spread"><span class="badge">Free from 15 May</span><span>$20 deposit</span></div></article>
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Hedge trimmer</span></div><h2><a href="#">Hedge trimmer</a></h2><p class="muted">Electric, 50 cm blade</p><div class="spread"><span class="badge">Available</span><span>$15 deposit</span></div></article>
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Extension ladder</span></div><h2><a href="#">Extension ladder, 6 m</a></h2><p class="muted">Needs a roof rack to carry</p><div class="spread"><span class="badge">Free from 20 May</span><span>$45 deposit</span></div></article>
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Pressure washer</span></div><h2><a href="#">Pressure washer</a></h2><p class="muted">Includes a patio attachment</p><div class="spread"><span class="badge">In repair</span><span>$40 deposit</span></div></article>
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Wallpaper steamer</span></div><h2><a href="#">Wallpaper steamer</a></h2><p class="muted">Two plate sizes</p><div class="spread"><span class="badge">Available</span><span>$10 deposit</span></div></article>
+    <article class="box stack" style="gap: 8px"><div class="image"><span>Tile cutter</span></div><h2><a href="#">Tile cutter</a></h2><p class="muted">Cuts tiles up to 60 cm</p><div class="spread"><span class="badge">Available</span><span>$30 deposit</span></div></article>
+  </section>
+  <div class="row"><a class="btn" href="#">Show more</a><span class="muted small">6 of 86</span></div>
+  <p class="note">The name is the link to the item. Items that aren't free stay in the list, with the date they are.</p>
+</main>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state" id="state-no-results">
+    <h3>State: no search results</h3>
+    <div class="box empty"><p>Nothing matches "chainsaw".</p><div class="row"><a class="btn" href="#">Clear search</a><a class="btn quiet" href="#">Suggest an item</a></div></div>
+  </div>
+
+  <div class="state" id="state-long-content">
+    <h3>State: missing picture and a long name</h3>
+    <div class="grid" style="--min: 230px">
+      <article class="box stack" style="gap: 8px"><div class="image"><span>No photo yet</span></div><h2><a href="#">Cordless reciprocating saw with four spare blades and carry case</a></h2><p class="muted">For wood, plastic and thin metal</p><div class="spread"><span class="badge">Available</span><span>$25 deposit</span></div></article>
+      <article class="box stack" style="gap: 8px"><div class="image"><span>Sander</span></div><h2><a href="#">Sander</a></h2><p class="muted">Sheets not included</p><div class="spread"><span class="badge">Available</span><span>$15 deposit</span></div></article>
+    </div>
+  </div>
+
+  <div class="state" id="state-loading">
+    <h3>State: loading</h3>
+    <div class="grid" role="status" aria-label="Loading equipment" style="--min: 230px">
+      <div class="box stack"><div class="skeleton tall"></div><div class="skeleton" style="width: 60%"></div></div>
+      <div class="box stack"><div class="skeleton tall"></div><div class="skeleton" style="width: 45%"></div></div>
+      <div class="box stack"><div class="skeleton tall"></div><div class="skeleton" style="width: 70%"></div></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe kit: components</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<!--
+  Every primitive in wireframe.css, with markup to copy.
+  Each section is self-contained: copy what is inside <section>, below its heading.
+  Page shells (topbar, sidebar, list-detail) are shown in full in layouts/.
+-->
+<body>
+<header class="topbar"><strong>Wireframe kit: components</strong></header>
+<main class="main stack" style="gap: 40px; max-width: 960px">
+
+  <section class="stack" id="arranging">
+    <h2>Arranging things</h2>
+    <p class="muted">stack: vertical. row: horizontal. spread: pushed to both ends. grid: equal columns that wrap. wide-narrow: main column plus a side column.</p>
+    <div class="spread">
+      <div class="row"><div class="box">row</div><div class="box">row</div></div>
+      <div class="box">spread</div>
+    </div>
+    <div class="grid"><div class="box">grid</div><div class="box">grid</div><div class="box">grid</div></div>
+    <div class="wide-narrow"><div class="box">wide</div><div class="box filled">narrow (filled box)</div></div>
+  </section>
+
+  <section class="stack" id="page-header">
+    <h2>Page header</h2>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">Equipment</a><a href="#">Power tools</a><span aria-current="page">Hammer drill</span></nav>
+    <div class="spread">
+      <div><h1>Hammer drill</h1><p class="muted">Added 12 March by Priya Nair</p></div>
+      <div class="row"><a class="btn" href="#">Edit</a><a class="btn primary" href="#">Lend out</a></div>
+    </div>
+  </section>
+
+  <section class="stack" id="tabs">
+    <h2>Tabs</h2>
+    <nav class="tabs" aria-label="Sections"><a href="#" aria-current="page">Details</a><a href="#">Loan history</a><a href="#">Repairs</a></nav>
+  </section>
+
+  <section class="stack" id="steps">
+    <h2>Steps</h2>
+    <ol class="steps"><li>Choose items</li><li aria-current="step">Pick dates</li><li>Confirm</li></ol>
+  </section>
+
+  <section class="stack" id="buttons">
+    <h2>Buttons</h2>
+    <p class="muted">Aim for one primary button per screen. Use a link when it goes to another wireframe.</p>
+    <div class="row">
+      <a class="btn primary" href="#">Primary</a>
+      <button class="btn" type="button">Secondary</button>
+      <button class="btn quiet" type="button">Quiet</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <section class="stack" id="form-fields">
+    <h2>Form fields</h2>
+    <div class="stack narrow">
+      <div class="field">
+        <label for="item-name">Item name</label>
+        <input id="item-name" type="text" value="Hammer drill" aria-describedby="item-name-hint">
+        <span class="hint" id="item-name-hint">Shown to members when they search.</span>
+      </div>
+      <div class="field">
+        <label for="deposit">Deposit</label>
+        <input id="deposit" type="text" value="twenty" aria-invalid="true" aria-describedby="deposit-error">
+        <span class="error" id="deposit-error">Enter an amount in numbers, such as 20.</span>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category"><option>Power tools</option><option>Garden</option><option>Ladders</option></select>
+      </div>
+      <div class="field">
+        <label for="condition">Condition notes</label>
+        <textarea id="condition" rows="3" placeholder="Scratches, missing parts"></textarea>
+      </div>
+      <label class="check"><input type="checkbox" checked><span>Members can reserve this item</span></label>
+      <fieldset class="stack" style="gap: 8px">
+        <legend>Loan length</legend>
+        <label class="check"><input type="radio" name="length" checked><span>3 days</span></label>
+        <label class="check"><input type="radio" name="length"><span>1 week</span></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="stack" id="search-filter">
+    <h2>Search and filter bar</h2>
+    <div class="row">
+      <input type="search" aria-label="Search equipment" placeholder="Search equipment" style="flex: 1 1 220px">
+      <select aria-label="Status" style="width: auto"><option>Any status</option><option>Available</option><option>On loan</option></select>
+      <button class="btn" type="button">Search</button>
+    </div>
+  </section>
+
+  <section class="stack" id="table">
+    <h2>Table</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Item</th><th>Status</th><th>Due back</th><th class="num">Deposit</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#">Hammer drill</a></td><td><span class="badge">On loan</span></td><td>14 May</td><td class="num">$20</td></tr>
+          <tr><td><a href="#">Extension ladder, 6 m</a></td><td><span class="badge strong">Overdue</span></td><td>2 May</td><td class="num">$45</td></tr>
+          <tr><td><a href="#">Hedge trimmer</a></td><td><span class="badge">Available</span></td><td>None</td><td class="num">$15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spread small"><span class="muted">1 to 3 of 86</span><div class="row"><button class="btn" type="button" disabled>Previous</button><a class="btn" href="#">Next</a></div></div>
+  </section>
+
+  <section class="stack" id="list">
+    <h2>List</h2>
+    <ul class="list box" style="padding: 0">
+      <li><a href="#" aria-current="true"><span class="spread"><strong>Marcus Webb</strong><span class="badge">2 items</span></span><span class="muted">Member since 2023</span></a></li>
+      <li><a href="#"><span class="spread"><strong>Priya Nair</strong><span class="badge">No items</span></span><span class="muted">Member since 2021</span></a></li>
+    </ul>
+  </section>
+
+  <section class="stack" id="facts">
+    <h2>Facts</h2>
+    <dl class="facts"><dt>Serial number</dt><dd>HD-20418</dd><dt>Location</dt><dd>Shelf B4</dd><dt>Last checked</dt><dd>28 April</dd></dl>
+  </section>
+
+  <section class="stack" id="numbers-chart">
+    <h2>Numbers and chart</h2>
+    <div class="grid">
+      <div class="box stat"><span>On loan</span><strong>34</strong><span class="muted small">of 86 items</span></div>
+      <div class="box stat"><span>Overdue</span><strong>5</strong><span class="muted small">2 more than last week</span></div>
+    </div>
+    <figure class="box stack">
+      <figcaption><strong>Loans per day</strong></figcaption>
+      <ul class="bars">
+        <li style="--v: 40"><span>Mon 8</span></li><li style="--v: 55"><span>Tue 11</span></li><li style="--v: 30"><span>Wed 6</span></li><li style="--v: 70"><span>Thu 14</span></li><li style="--v: 85"><span>Fri 17</span></li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="stack" id="placeholders">
+    <h2>Image and avatar</h2>
+    <div class="image"><span>Photo of the item</span></div>
+    <div class="row"><span class="avatar" aria-hidden="true">MW</span><span>Marcus Webb</span></div>
+  </section>
+
+  <section class="stack" id="messages">
+    <h2>Messages</h2>
+    <div class="alert" role="status">Changes saved.</div>
+    <div class="alert strong" role="alert"><strong>Couldn't save your changes.</strong> Check your connection, then try again.</div>
+  </section>
+
+  <section class="stack" id="empty">
+    <h2>Empty</h2>
+    <div class="box empty"><h3>No equipment yet</h3><p>Add the first item so members can start borrowing.</p><a class="btn primary" href="#">Add item</a></div>
+  </section>
+
+  <section class="stack" id="loading">
+    <h2>Loading</h2>
+    <div class="box stack" role="status" aria-label="Loading"><div class="skeleton" style="width: 40%"></div><div class="skeleton"></div><div class="skeleton" style="width: 75%"></div><div class="skeleton tall"></div></div>
+  </section>
+
+  <section class="stack" id="dialog">
+    <h2>Dialog</h2>
+    <div class="overlay">
+      <div class="modal stack" role="dialog" aria-labelledby="dialog-title">
+        <h3 id="dialog-title">Remove hammer drill?</h3>
+        <p>Its loan history will be deleted too. You can't undo this.</p>
+        <div class="row"><a class="btn primary" href="#">Remove item</a><a class="btn" href="#">Cancel</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" id="notes">
+    <h2>Reviewer notes</h2>
+    <p class="muted">For comments about the wireframe. Dashed and monospaced so nobody mistakes them for the design.</p>
+    <p class="note">Overdue items sort first, then by due date.</p>
+  </section>
+
+</main>
+
+<section class="states" id="states" aria-label="Other states">
+  <h2>Other states of a screen</h2>
+  <p class="muted">Goes below the main screen, after a double line. Use one state block for each state listed in map.md.</p>
+  <div class="state"><h3>State: no search results</h3><div class="box empty"><p>No equipment matches "chainsaw".</p><a class="btn" href="#">Clear search</a></div></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,268 @@
+/*
+ * Wireframe kit: grey-box styles.
+ *
+ * Greys only, one font, no shadows. If a design needs color to make sense,
+ * fix the structure or the wording instead.
+ * See components.html for the markup that goes with each class.
+ */
+
+:root {
+  --ink: #222;
+  --muted: #5f5f5f;
+  --line: #8a8a8a;
+  --line-soft: #d0d0d0;
+  --fill: #e6e6e6;
+  --fill-soft: #f4f4f4;
+  --paper: #fff;
+  --gap: 16px;
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1 { font-size: 24px; line-height: 1.25; }
+h2 { font-size: 18px; line-height: 1.3; }
+h3 { font-size: 15px; }
+ul, ol { padding-left: 20px; }
+a { color: inherit; }
+hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line-soft); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* ---------- Arranging things ---------- */
+
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.spread { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); }
+.tight { gap: 4px; }
+
+/* Equal columns that wrap when they get too narrow. Override with style="--min: 320px". */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 200px)), 1fr));
+  gap: var(--gap);
+}
+
+/* Wide main column with a narrower one beside it. */
+.wide-narrow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+
+/* Limits line length for forms and reading. */
+.narrow { width: 100%; max-width: 640px; }
+
+/* ---------- Page shell ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px var(--gap);
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: calc(100vh - 58px); }
+.sidebar { padding: 16px 12px; border-right: 1px solid var(--line); background: var(--fill-soft); }
+.main { min-width: 0; padding: 24px; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav a { display: block; padding: 8px 10px; text-decoration: none; }
+.nav a:hover { background: var(--fill); }
+.nav a[aria-current] { background: var(--fill); font-weight: 600; }
+
+/* Scrolling list on the left, selected item on the right. */
+.list-detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  border: 1px solid var(--line);
+}
+.list-detail > * { min-width: 0; }
+.list-detail > :first-child { border-right: 1px solid var(--line); }
+
+/* Panes that fill the page edge to edge. Use <main class="main flush">, with class="pad" on the header. */
+.main.flush { display: flex; flex-direction: column; padding: 0; }
+.main.flush > .list-detail { flex: 1; border-width: 1px 0 0; }
+
+/* ---------- Containers ---------- */
+
+.box { min-width: 0; padding: var(--gap); border: 1px solid var(--line); background: var(--paper); }
+.box.filled { background: var(--fill-soft); }
+.pad { padding: var(--gap); }
+
+/* ---------- Navigation within a page ---------- */
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 8px 12px; border-bottom: 3px solid transparent; text-decoration: none; }
+.tabs a:hover { background: var(--fill-soft); }
+.tabs a[aria-current] { border-bottom-color: var(--ink); font-weight: 600; }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.breadcrumb > * + *::before { content: "/"; display: inline-block; margin-right: 6px; color: var(--muted); }
+
+.steps { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; list-style: none; counter-reset: step; color: var(--muted); }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: inline-block;
+  width: 24px;
+  margin-right: 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  text-align: center;
+  font-size: 13px;
+  line-height: 22px;
+}
+.steps [aria-current] { color: var(--ink); font-weight: 600; }
+.steps [aria-current]::before { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+/* ---------- Buttons and forms ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--fill); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: #444; }
+.btn.quiet { border-color: transparent; text-decoration: underline; }
+.btn:disabled { border-color: var(--line-soft); background: var(--fill-soft); color: var(--muted); cursor: not-allowed; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > label { font-weight: 600; }
+.field > .hint { color: var(--muted); font-size: 13px; }
+.field > .error { font-size: 13px; font-weight: 600; }
+.field > .error::before { content: "! "; }
+
+input:not([type="checkbox"], [type="radio"]), select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+::placeholder { color: var(--muted); opacity: 1; }
+[aria-invalid="true"] { border: 2px solid var(--ink) !important; }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 3px 0 0; flex: none; accent-color: var(--ink); }
+
+.check { display: flex; align-items: flex-start; gap: 8px; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+
+/* ---------- Showing data ---------- */
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+th { border-bottom-color: var(--line); font-size: 13px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.list { padding: 0; list-style: none; }
+.list > li { border-bottom: 1px solid var(--line-soft); }
+.list > li:last-child { border-bottom: 0; }
+.list a { display: block; padding: 12px var(--gap); text-decoration: none; }
+.list a:hover { background: var(--fill-soft); }
+.list a[aria-current] { background: var(--fill); }
+
+.facts { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr); gap: 8px var(--gap); }
+.facts dt { color: var(--muted); }
+
+.stat strong { display: block; font-size: 28px; line-height: 1.2; }
+
+.badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; white-space: nowrap; }
+.badge.strong { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+/* ---------- Placeholders ---------- */
+
+/* Image, map or video. Say what it shows in the text inside. */
+.image {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line-soft) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line-soft) 50%, transparent calc(50% + 0.5px)),
+    var(--fill-soft);
+  font-size: 13px;
+  text-align: center;
+}
+.image > span { padding: 2px 6px; background: var(--fill-soft); }
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--fill);
+  font-size: 12px;
+}
+
+/* Bar chart. Each bar is <li style="--v: 60"><span>Label</span></li>, with --v from 0 to 100. */
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 0; list-style: none; }
+.bars li { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-width: 0; height: 100%; font-size: 12px; text-align: center; }
+.bars li::before { content: ""; height: calc((100% - 18px) * var(--v) / 100); background: var(--line); }
+
+/* ---------- Feedback and states ---------- */
+
+.alert { padding: 10px 14px; border: 1px solid var(--line); border-left: 6px solid var(--line); background: var(--fill-soft); }
+.alert.strong { border-color: var(--ink); }
+
+.empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 16px; text-align: center; }
+.empty p { max-width: 44ch; }
+
+/* Loading placeholder. Set a width inline to vary the lines. */
+.skeleton { height: 14px; background: var(--fill); }
+.skeleton.tall { height: 90px; }
+
+/* Drawn in the page rather than floating, so it can sit in a state section. */
+.overlay { display: grid; place-items: center; padding: 32px 16px; background: var(--line-soft); }
+.modal { width: 100%; max-width: 440px; padding: 20px; border: 1px solid var(--ink); background: var(--paper); }
+
+/* ---------- About the wireframe, not part of the design ---------- */
+
+/* Comment for the reviewer. */
+.note { padding: 8px 12px; border: 1px dashed var(--ink); font: 13px/1.45 ui-monospace, monospace; }
+.note::before { content: "Note: "; font-weight: 700; }
+
+/* Other states of the same screen, shown below it. */
+.states { display: flex; flex-direction: column; gap: 32px; padding: 32px 24px; border-top: 4px double var(--ink); }
+.state { display: flex; flex-direction: column; gap: 10px; }
+.state > h3 { font: 700 13px/1.45 ui-monospace, monospace; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  .app { display: block; min-height: 0; }
+  .sidebar { padding: 6px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar .nav { flex-flow: row wrap; }
+  .main { padding: 16px; }
+  .states { padding: 24px 16px; }
+  .wide-narrow, .list-detail { grid-template-columns: minmax(0, 1fr); }
+  .list-detail > :first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+}

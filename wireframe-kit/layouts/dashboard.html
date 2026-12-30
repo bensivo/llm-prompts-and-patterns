@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: dashboard</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: dashboard
+  Good for: checking on something regularly and spotting what needs attention.
+  Bad for:  doing one main task (start on that task instead), or apps with too little data to summarize.
+  Replace:  the navigation, numbers, chart and lists. Every number should help someone decide what to do next.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <div class="row"><span class="avatar" aria-hidden="true">PN</span><span>Priya Nair</span></div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#" aria-current="page">Overview</a></li>
+        <li><a href="#">Requests</a></li>
+        <li><a href="#">Equipment</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main stack" style="gap: 24px">
+    <div class="spread">
+      <h1>Overview</h1>
+      <select aria-label="Time period" style="width: auto"><option>This week</option><option>This month</option><option>This year</option></select>
+    </div>
+
+    <section class="grid" aria-label="Key numbers" style="--min: 160px">
+      <div class="box stat"><span>Overdue</span><strong>5</strong><a class="small" href="#">See overdue items</a></div>
+      <div class="box stat"><span>Requests waiting</span><strong>4</strong><a class="small" href="#">Review requests</a></div>
+      <div class="box stat"><span>On loan</span><strong>34</strong><span class="small muted">of 86 items</span></div>
+      <div class="box stat"><span>Due back today</span><strong>6</strong><span class="small muted">2 already returned</span></div>
+    </section>
+
+    <div class="wide-narrow">
+      <section class="box stack" aria-labelledby="overdue-title">
+        <div class="spread"><h2 id="overdue-title">Overdue items</h2><a href="#">See all 5</a></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Item</th><th>Member</th><th class="num">Days late</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><a href="#">Extension ladder, 6 m</a></td><td>Elena Rossi</td><td class="num">10</td><td><a href="#">Send reminder</a></td></tr>
+              <tr><td><a href="#">Tile cutter</a></td><td>Tom&aacute;s Okafor</td><td class="num">4</td><td><a href="#">Send reminder</a></td></tr>
+              <tr><td><a href="#">Pressure washer</a></td><td>Grace Lin</td><td class="num">1</td><td><span class="muted">Reminded today</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="box stack" aria-labelledby="today-title">
+        <h2 id="today-title">Pickups today</h2>
+        <ul class="list" style="margin: 0 -16px -16px">
+          <li><a href="#"><strong>9:00 Marcus Webb</strong><br><span class="muted">Hammer drill</span></a></li>
+          <li><a href="#"><strong>11:30 Aisha Karim</strong><br><span class="muted">Hedge trimmer</span></a></li>
+          <li><a href="#"><strong>15:00 Jon Bell</strong><br><span class="muted">Sander and 1 more</span></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <figure class="box stack">
+      <figcaption><h2>Loans per day</h2></figcaption>
+      <ul class="bars">
+        <li style="--v: 40"><span>Mon 8</span></li>
+        <li style="--v: 55"><span>Tue 11</span></li>
+        <li style="--v: 30"><span>Wed 6</span></li>
+        <li style="--v: 70"><span>Thu 14</span></li>
+        <li style="--v: 85"><span>Fri 17</span></li>
+        <li style="--v: 60"><span>Sat 12</span></li>
+      </ul>
+    </figure>
+    <p class="note">Things that need action come first. The chart is background information, so it sits last.</p>
+  </main>
+</div>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state">
+    <h3>State: first use, no data yet</h3>
+    <div class="box empty"><h3>Set up your toolshed</h3><p>Add some equipment and invite members. Loans and overdue items will show up here.</p><div class="row"><a class="btn primary" href="#">Add equipment</a><a class="btn" href="#">Invite members</a></div></div>
+  </div>
+
+  <div class="state">
+    <h3>State: nothing overdue</h3>
+    <div class="box stack"><h2>Overdue items</h2><p class="muted">Nothing is overdue.</p></div>
+  </div>
+
+  <div class="state">
+    <h3>State: loading</h3>
+    <div class="stack" role="status" aria-label="Loading overview">
+      <div class="grid" style="--min: 160px"><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
+      <div class="skeleton tall"></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h3>State: one section failed to load</h3>
+    <div class="box stack"><h2>Overdue items</h2><div class="alert strong spread" role="alert"><span>Couldn't load overdue items. The rest of this page is up to date.</span><button class="btn" type="button">Try again</button></div></div>
+  </div>
+</section>
+</body>
+</html>

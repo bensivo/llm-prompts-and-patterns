@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: landing</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: landing
+  Good for: a first visit: saying what this is and who it's for, and letting people sign in.
+  Bad for:  anything signed-in people need regularly (send them straight to a working screen instead).
+  Replace:  the headline, the sign-in form and the supporting points. For sign-in only, keep just the form box.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <nav class="row" aria-label="Main" style="gap: 16px"><a href="#how">How it works</a><a href="#">Opening hours</a></nav>
+</header>
+
+<main class="main stack" style="gap: 40px; max-width: 1040px; margin: 0 auto">
+  <div class="wide-narrow" style="gap: 32px">
+    <section class="stack">
+      <h1>Borrow tools from your neighborhood</h1>
+      <p>Drills, ladders and garden equipment, free to members in Eastfield. You pay a deposit and get it back when you return the item.</p>
+      <div class="row"><a class="btn" href="#">See what you can borrow</a><a href="#">Become a member</a></div>
+      <div class="image" style="min-height: 220px"><span>Volunteers handing a ladder to a member</span></div>
+    </section>
+
+    <form class="box stack" aria-labelledby="sign-in-title" onsubmit="return false">
+      <h2 id="sign-in-title">Sign in</h2>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="off"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="off"></div>
+      <a class="btn primary" href="#" style="text-align: center">Sign in</a>
+      <a class="small" href="#state-reset">Forgot your password?</a>
+    </form>
+  </div>
+
+  <section class="stack" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="grid" style="--min: 240px">
+      <div class="box stack" style="gap: 6px"><h3>Reserve online</h3><p>Choose an item and the days you need it, up to a week.</p></div>
+      <div class="box stack" style="gap: 6px"><h3>Collect it</h3><p>Pick it up at 14 Mill Lane and pay the deposit.</p></div>
+      <div class="box stack" style="gap: 6px"><h3>Bring it back</h3><p>We check it over and return your deposit the same day.</p></div>
+    </div>
+  </section>
+  <p class="note">Sign-in sits on the page because most visits are from existing members.</p>
+</main>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state" id="state-wrong-password">
+    <h3>State: wrong email or password</h3>
+    <div class="box stack narrow">
+      <div class="alert strong" role="alert"><strong>That email and password don't match.</strong> Try again, or <a href="#state-reset">reset your password</a>.</div>
+      <div class="field"><label for="email-retry">Email</label><input id="email-retry" type="email" value="marcus@example.com" autocomplete="off"></div>
+      <div class="field"><label for="password-retry">Password</label><input id="password-retry" type="password" autocomplete="off"></div>
+      <a class="btn primary" href="#" style="text-align: center">Sign in</a>
+    </div>
+  </div>
+
+  <div class="state" id="state-reset">
+    <h3>State: reset link sent</h3>
+    <div class="box stack narrow"><h2>Check your email</h2><p>If marcus@example.com has an account, we've sent a link to set a new password. It works for one hour.</p><a href="#">Back to sign in</a></div>
+  </div>
+
+  <div class="state" id="state-signed-out">
+    <h3>State: signed out after a while away</h3>
+    <div class="alert narrow" role="status">You were signed out because you were away for a while. Sign in to carry on where you left off.</div>
+  </div>
+</section>
+</body>
+</html>

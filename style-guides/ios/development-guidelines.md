@@ -1,0 +1,47 @@
+# Development Guidelines
+
+How do I….
+- Add a screen:
+    - Follow "Building a feature" in `design-patterns.md`
+    - Open it from its parent with `NavigationStack` (going deeper) or `.sheet` (a side task)
+    - Check it with a long name, no data, a failed load, dark mode, the largest text size, and a small iPhone
+- Share state between screens:
+    - Follow "Repositories" in `design-patterns.md`, and copy `GreetingRepository`
+    - Create it once in `AppEntrypoint`, and pass that same one to every view model that needs it
+    - Give each change its own function, with all of its work inside `queue.run { }`
+- Call an API:
+    - Define a service protocol, then an implementation using `URLSession` and `async` / `await`
+    - Check the HTTP status, decode into a private struct, and convert it to a model
+    - Offer a retry in the view model. Never retry automatically something that isn't safe to repeat
+    - Use HTTPS. Don't turn off App Transport Security
+- Save data on the device:
+    - A few settings: `UserDefaults`, behind a service
+    - Small lists: a JSON file, as in `FileGreetingStore`
+    - Large, searchable or related data: SwiftData, behind a service
+    - Passwords and tokens: the Keychain, and nowhere else
+- Change the format of saved data:
+    - People will update from any older version, so new code must read old files
+    - Add new fields as optional or with a default. For anything bigger, write a migration
+    - Add a unit test that loads a sample of the old format, and keep it forever
+- Handle secrets:
+    - Anything inside an app can be extracted by its users, wherever it's stored in the code. So API keys for paid or private services never go in the app
+    - Put a small backend in between: the app signs the user in and calls your backend, and the backend holds the key
+    - A user's own login token is stored in the Keychain
+- Add a dependency:
+    - First check whether Apple's frameworks do it, or whether it's under about 100 lines to write
+    - Check that it's maintained, supports Swift 6, and has a suitable license. Then get human approval
+    - Add it to `AppCore/Package.swift` with a minimum version, and use it behind a service protocol. Commit `Package.resolved`
+- Ask for a permission (camera, location, notifications):
+    - Add its usage description to the app target's build settings (`INFOPLIST_KEY_NS...UsageDescription`), saying why in words for the user. Without one, the app crashes
+    - Ask when the user first uses the feature, not at launch. Keep the app usable if they say no
+- Log:
+    - Use `Logger` from `OSLog`, not `print`. Never log personal data or tokens
+- Implement UAT:
+    - Write the test cases in plain language, from the discovery's acceptance criteria
+    - Have a human go through them with `make run`, and on a physical iPhone before a release
+- Release:
+    - `make check` passes, and a human did the UAT
+    - Raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `App.xcconfig`
+    - Set `DEVELOPMENT_TEAM` (needs a paid Apple Developer account), then in Xcode: Product > Archive > Distribute App
+    - Try it through TestFlight before submitting it to the App Store
+    - Apple also asks for an app icon, a privacy policy, and a list of the data you collect

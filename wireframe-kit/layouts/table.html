@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: table</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: table
+  Good for: finding, comparing and sorting many similar records across several columns.
+  Bad for:  choosing by appearance (use cards), or records that each need a long read (use list-detail).
+  Replace:  the navigation, filters, columns and row action. Keep only columns people compare or search by.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <div class="row"><span class="avatar" aria-hidden="true">PN</span><span>Priya Nair</span></div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#">Overview</a></li>
+        <li><a href="#">Requests</a></li>
+        <li><a href="#" aria-current="page">Equipment</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main stack">
+    <div class="spread">
+      <h1>Equipment</h1>
+      <a class="btn primary" href="#">Add item</a>
+    </div>
+
+    <div class="row">
+      <input type="search" aria-label="Search equipment" placeholder="Search by name or serial number" style="flex: 1 1 220px">
+      <select aria-label="Category" style="width: auto"><option>Any category</option><option>Power tools</option><option>Garden</option><option>Ladders</option></select>
+      <select aria-label="Status" style="width: auto"><option>Any status</option><option>Available</option><option>On loan</option><option>In repair</option></select>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Item</th><th>Category</th><th aria-sort="ascending">Status &uarr;</th><th>Due back</th><th class="num">Loans this year</th><th class="num">Deposit</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#">Extension ladder, 6 m</a></td><td>Ladders</td><td><span class="badge strong">Overdue</span></td><td>2 May</td><td class="num">31</td><td class="num">$45</td></tr>
+          <tr><td><a href="#">Tile cutter</a></td><td>Power tools</td><td><span class="badge strong">Overdue</span></td><td>8 May</td><td class="num">12</td><td class="num">$30</td></tr>
+          <tr><td><a href="#">Pressure washer</a></td><td>Garden</td><td><span class="badge">In repair</span></td><td class="muted">None</td><td class="num">38</td><td class="num">$40</td></tr>
+          <tr><td><a href="#">Hammer drill</a></td><td>Power tools</td><td><span class="badge">On loan</span></td><td>14 May</td><td class="num">44</td><td class="num">$20</td></tr>
+          <tr><td><a href="#">Hedge trimmer</a></td><td>Garden</td><td><span class="badge">Available</span></td><td class="muted">None</td><td class="num">27</td><td class="num">$15</td></tr>
+          <tr><td><a href="#">Wallpaper steamer</a></td><td>Decorating</td><td><span class="badge">Available</span></td><td class="muted">None</td><td class="num">6</td><td class="num">$10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spread small"><span class="muted">1 to 6 of 86</span><div class="row"><button class="btn" type="button" disabled>Previous</button><a class="btn" href="#">Next</a></div></div>
+    <p class="note">Sorted so that items needing action come first. The item name opens the detail page.</p>
+  </main>
+</div>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state" id="state-empty">
+    <h3>State: empty, no equipment yet</h3>
+    <div class="box empty"><h3>No equipment yet</h3><p>Add the first item so members can start borrowing.</p><div class="row"><a class="btn primary" href="#">Add item</a><a class="btn" href="#">Import a spreadsheet</a></div></div>
+  </div>
+
+  <div class="state" id="state-no-results">
+    <h3>State: no search results</h3>
+    <div class="box empty"><p>No garden items match "chainsaw".</p><a class="btn" href="#">Clear search and filters</a></div>
+  </div>
+
+  <div class="state" id="state-selected">
+    <h3>State: rows selected</h3>
+    <div class="box filled spread"><strong>2 items selected</strong><div class="row"><button class="btn" type="button">Mark as in repair</button><button class="btn" type="button">Print labels</button><button class="btn quiet" type="button">Clear selection</button></div></div>
+    <p class="note">Replaces the filter bar. Only include this if people act on several rows at once; it needs a checkbox column.</p>
+  </div>
+
+  <div class="state" id="state-loading">
+    <h3>State: loading</h3>
+    <div class="stack" role="status" aria-label="Loading equipment"><div class="skeleton"></div><div class="skeleton" style="width: 85%"></div><div class="skeleton"></div><div class="skeleton" style="width: 70%"></div></div>
+  </div>
+
+  <div class="state" id="state-error">
+    <h3>State: error</h3>
+    <div class="alert strong spread" role="alert"><span><strong>Couldn't load equipment.</strong> Check your connection, then try again.</span><button class="btn" type="button">Try again</button></div>
+  </div>
+</section>
+</body>
+</html>

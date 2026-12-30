@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout: detail</title>
+  <link rel="stylesheet" href="../wireframe.css">
+</head>
+<!--
+  LAYOUT: detail
+  Good for: everything about one thing, with the actions people take on it.
+  Bad for:  working through a queue of items (use list-detail), or mostly editing (use a form).
+  Replace:  the navigation, header actions, tabs, facts and history. Put what people check most often first.
+-->
+<body>
+<header class="topbar">
+  <strong>Toolshed</strong>
+  <div class="row"><span class="avatar" aria-hidden="true">PN</span><span>Priya Nair</span></div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#">Overview</a></li>
+        <li><a href="#">Requests</a></li>
+        <li><a href="#" aria-current="page">Equipment</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main stack">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#">Equipment</a><a href="#">Power tools</a><span aria-current="page">Hammer drill</span></nav>
+    <div class="spread">
+      <div class="row"><h1>Hammer drill</h1><span class="badge">On loan</span></div>
+      <div class="row"><a class="btn" href="#">Edit</a><a class="btn" href="#state-confirm">Remove</a><a class="btn primary" href="#">Record return</a></div>
+    </div>
+    <nav class="tabs" aria-label="Item sections"><a href="#" aria-current="page">Details</a><a href="#">Reservations (3)</a><a href="#">Repairs</a></nav>
+
+    <div class="wide-narrow">
+      <div class="stack">
+        <section class="box stack" aria-labelledby="loan-title">
+          <h2 id="loan-title">Current loan</h2>
+          <dl class="facts"><dt>Member</dt><dd><a href="#">Marcus Webb</a></dd><dt>Due back</dt><dd>14 May, in 2 days</dd><dt>Deposit</dt><dd>$20, paid</dd></dl>
+        </section>
+        <section class="box stack" aria-labelledby="history-title">
+          <div class="spread"><h2 id="history-title">Past loans</h2><a href="#">See all 44</a></div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Member</th><th>Dates</th><th>Returned</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#">Elena Rossi</a></td><td>2 to 5 May</td><td>On time</td></tr>
+                <tr><td><a href="#">Jon Bell</a></td><td>24 to 27 April</td><td>1 day late</td></tr>
+                <tr><td><a href="#">Aisha Karim</a></td><td>15 to 16 April</td><td>On time</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <aside class="box stack" aria-labelledby="about-title">
+        <h2 id="about-title">About this item</h2>
+        <div class="image"><span>Photo of the drill in its case</span></div>
+        <dl class="facts"><dt>Serial number</dt><dd>HD-20418</dd><dt>Location</dt><dd>Shelf B4</dd><dt>Last checked</dt><dd>28 April</dd><dt>Condition</dt><dd>Good. Case latch is stiff.</dd></dl>
+      </aside>
+    </div>
+    <p class="note">The main button follows the status: "Lend out" when the item is available, "Record return" when it's on loan.</p>
+  </main>
+</div>
+
+<section class="states" aria-label="Other states">
+  <h2>Other states</h2>
+
+  <div class="state" id="state-no-history">
+    <h3>State: new item, no loans yet</h3>
+    <div class="box stack"><h2>Past loans</h2><p class="muted">Nobody has borrowed this item yet.</p></div>
+  </div>
+
+  <div class="state" id="state-loading">
+    <h3>State: loading</h3>
+    <div class="wide-narrow" role="status" aria-label="Loading item"><div class="stack"><div class="skeleton" style="width: 50%"></div><div class="skeleton tall"></div><div class="skeleton tall"></div></div><div class="skeleton tall"></div></div>
+  </div>
+
+  <div class="state" id="state-not-found">
+    <h3>State: item not found</h3>
+    <div class="box empty"><h3>This item isn't here</h3><p>It may have been removed, or the link may be wrong.</p><a class="btn" href="#">See all equipment</a></div>
+  </div>
+
+  <div class="state" id="state-confirm">
+    <h3>State: confirm removal</h3>
+    <div class="overlay">
+      <div class="modal stack" role="dialog" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">Remove hammer drill?</h3>
+        <p>3 reservations will be cancelled and its loan history deleted. You can't undo this.</p>
+        <div class="row"><a class="btn primary" href="#">Remove item</a><a class="btn" href="#">Cancel</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
